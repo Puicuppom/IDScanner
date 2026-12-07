@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101d2f">
-<title>สแกนบัตรประชาชน</title>
+<meta name="theme-color" content="#f5f8ff">
+<title>สแกนบัตรและเอกสาร</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
@@ -25,6 +25,25 @@ dialog{border:1px solid #d5dfea;border-radius:18px;padding:1rem;width:min(94vw,7
 .mode-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.mode-options .choice{position:relative;justify-content:center;flex-direction:column;min-height:94px;gap:.3rem}.mode-options .icon{width:2rem;height:2rem}.mode-options input{position:absolute;opacity:0;width:1px;height:1px}.mode-options .choice:has(:focus-visible){outline:3px solid #137ee0;outline-offset:2px}.review-options{display:flex;align-items:end;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.75rem}.review-options fieldset{margin:0}.enhance{white-space:nowrap;font-weight:600}.enhance .icon{color:#086b5d}
 .steps button[data-done]::after{margin-left:0}.steps button[data-step="1"]::after{left:16.67%}.steps button[data-step="2"]::after{left:50%}
 </style>
+<style>
+:root{color-scheme:light;--blue:#075bcc;--ink:#18243a;--muted:#526079;--line:#d9e2f1}
+body{min-height:100dvh;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:radial-gradient(ellipse at 8% 0%,#e8efff 0,transparent 54%),radial-gradient(ellipse at 95% 27%,#e5f7ff 0,transparent 53%),#f5f8fd}
+header{padding:1rem max(1rem,calc((100vw - 728px)/2));display:flex;align-items:center;gap:.75rem;background:#ffffffb8;backdrop-filter:blur(18px);color:var(--ink);border:0;border-bottom:1px solid #dfe8f5}
+header h1{font-size:clamp(1.05rem,4.5vw,1.35rem);letter-spacing:-.02em}header .brand{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#519bff,#075bcc);color:white;box-shadow:0 3px 9px #075bcc35}header .brand .icon{width:23px;height:23px}
+main{margin:1.65rem auto;gap:1rem}.panel{background:#ffffffd9;border:1px solid #fff;border-radius:22px;padding:clamp(1rem,4vw,1.6rem);box-shadow:0 16px 44px #203e6515,0 0 0 1px #d9e2f185}
+button{border-color:var(--line);background:#fff;color:var(--ink);min-height:44px}button.primary{background:var(--blue);border-color:var(--blue);box-shadow:0 3px 9px #075bcc28}button:not(:disabled):hover{filter:brightness(.96)}
+.steps{margin-bottom:.2rem}.steps button[aria-current]{color:var(--blue)}.steps button[aria-current] .node{background:var(--blue);border-color:var(--blue);box-shadow:0 3px 10px #075bcc32}.steps button[data-done] .node{background:#e8f2ff;border-color:#91b7f0;color:var(--blue)}.steps button[data-done]::after{background:#91b7f0}
+.choice{border-color:var(--line)}.choice:has(:checked){background:#eaf3ff;border-color:#76a8ef;color:#084d9d}input{accent-color:var(--blue)}.enhance .icon{color:var(--blue)}.mode-options{grid-template-columns:repeat(3,minmax(0,1fr))}.mode-options .choice{text-align:center;padding:.5rem .25rem;font-size:.92rem}.mode-options .choice:has(:checked) .icon{color:var(--blue)}
+.stage{background:linear-gradient(135deg,#172d4a,#0e192b)}.stage::after{border-color:#a5d6ff}.stage[data-portrait]::after{inset:8% auto;width:35%;left:50%;transform:translateX(-50%);border-radius:28% 28% 12% 12%}
+.slot{border-color:var(--line)}.preview{background:#edf3fc}.status{color:#124d86}dialog{border:1px solid var(--line);box-shadow:0 24px 65px #06112240}
+.photo-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start;margin-bottom:.85rem}.photo-preview{min-height:230px;background:#eaf0f9;border:1px solid var(--line);border-radius:15px;padding:.75rem;display:grid;place-items:center}.photo-preview canvas{display:block;width:auto;height:auto;max-width:100%;max-height:min(42dvh,330px);box-shadow:0 4px 14px #152e5140}.photo-controls{display:grid;gap:.65rem}.photo-controls label{display:grid;gap:.25rem;font-size:.92rem;font-weight:600}.photo-controls input{width:100%;min-height:30px;margin:0}.photo-controls select{appearance:none;background:#fff right .7rem center / 1em no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23526079' stroke-width='1.5'/%3E%3C/svg%3E");border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;padding:.6rem 2rem .6rem .7rem;width:100%}.photo-controls p{font-size:.875rem;color:var(--muted)}@media(max-width:390px){.photo-workspace{gap:.65rem}.photo-preview{min-height:195px}.mode-options .choice{font-size:.85rem}}
+</style>
+<style>
+.workflow-switch{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;padding:.3rem;border:1px solid var(--line);border-radius:15px;background:#e6edf9b8}.workflow-switch button{background:transparent;border:1px solid transparent;display:flex;align-items:center;justify-content:center;gap:.45rem;white-space:nowrap;font-size:.96rem}.workflow-switch button[aria-pressed="true"]{background:#fff;border-color:#dbe5f5;color:var(--blue);box-shadow:0 2px 8px #203e6518}.mode-options{grid-template-columns:repeat(2,minmax(0,1fr))}.steps[data-portrait]{grid-template-columns:repeat(2,minmax(0,1fr))}.steps[data-portrait]::before{left:25%;right:25%}.steps[data-portrait] button[data-step="2"]::after{left:25%;width:50%}
+</style>
+<style>
+.workflow-switch{grid-template-columns:repeat(3,minmax(0,1fr))}.workflow-switch button{font-size:clamp(.76rem,3.2vw,.96rem);gap:.3rem;padding-inline:.2rem}.stage[data-document]::after{inset:7% 22%;border-radius:8px}.doc-toolbar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.65rem}.doc-pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.65rem}.doc-pages .preview{aspect-ratio:auto;height:205px;padding:.35rem}.doc-pages .slot-head{flex-wrap:wrap}.doc-pages .slot-head button{padding:.3rem .45rem}
+</style>
 </head>
 <body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -33,27 +52,34 @@ dialog{border:1px solid #d5dfea;border-radius:18px;padding:1rem;width:min(94vw,7
 <symbol id="i-light" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="3.5"/></symbol>
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
 <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+<symbol id="i-portrait" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><circle cx="12" cy="9" r="3"/><path d="M7 17c0-4 10-4 10 0"/></symbol>
+<symbol id="i-document" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></symbol>
 <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 3v15h15M3 6h15v15"/></symbol>
 <symbol id="i-review" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
 </svg>
-<header><h1>สแกนบัตรประชาชน</h1></header>
+<header><span class="brand"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span><h1>สแกนบัตรและเอกสาร</h1></header>
 <main>
-<nav class="steps" aria-label="ขั้นตอนสแกน">
+<nav class="workflow-switch" aria-label="โหมดการทำงาน">
+<button id="scanMode" type="button" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg> บัตรประชาชน</button>
+<button id="photoMode" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-portrait"/></svg> รูปติดบัตร</button>
+<button id="docMode" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> สแกนเอกสาร</button>
+</nav>
+<nav class="steps" id="workflowSteps" aria-label="ขั้นตอนสแกนบัตรประชาชน">
 <button type="button" data-step="1" aria-current="step"><span class="node"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span><span>เลือกด้าน</span></button>
 <button type="button" data-step="2" disabled><span class="node"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></span><span>ถ่ายรูป</span></button>
 <button type="button" data-step="3" disabled><span class="node"><svg class="icon" aria-hidden="true"><use href="#i-review"/></svg></span><span>ตรวจรูป</span></button>
 </nav>
-<section class="panel" id="step1" aria-label="เลือกด้าน">
+<section class="panel" id="step1" aria-label="เลือกด้านบัตร">
 <fieldset><legend>เลือกด้านบัตร</legend><div class="mode-options">
 <label class="choice"><input name="mode" type="radio" value="front" checked><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg><span>ด้านหน้า</span></label>
-<label class="choice"><input name="mode" type="radio" value="both"><svg class="icon" aria-hidden="true"><use href="#i-two-cards"/></svg><span>หน้าและหลัง</span></label>
+<label class="choice"><input name="mode" type="radio" value="both"><svg class="icon" aria-hidden="true"><use href="#i-two-cards"/></svg><span>หน้า–หลัง</span></label>
 </div></fieldset>
-<button id="startCapture" class="primary" type="button">เริ่มสแกน</button>
+<button id="startCapture" class="primary" type="button">ถัดไป</button>
 </section>
 <section class="panel" id="step2" aria-labelledby="captureTitle" hidden>
 <h2 id="captureTitle">ถ่ายด้านหน้า</h2>
-<div class="stage"><p id="cameraPlaceholder">เปิดกล้องแล้ววางบัตรให้พอดีกรอบ</p><video id="video" playsinline muted hidden></video></div>
+<div class="stage" id="cameraStage"><p id="cameraPlaceholder">เปิดกล้องแล้ววางบัตรให้พอดีกรอบ</p><video id="video" playsinline muted hidden></video></div>
 <div class="row actions">
 <button id="camera" type="button"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span id="cameraLabel">เปิดกล้อง</span></button>
 <button id="capture" class="primary" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> ถ่าย</button>
@@ -62,16 +88,40 @@ dialog{border:1px solid #d5dfea;border-radius:18px;padding:1rem;width:min(94vw,7
 <input hidden id="file" type="file" accept="image/*">
 </section>
 <section class="panel" id="step3" aria-label="ตรวจรูปก่อนบันทึก" hidden>
-<div class="review-options">
+<div class="review-options" id="printOptions">
 <fieldset><legend>โหมดพิมพ์</legend><div class="row">
 <label class="choice"><input name="printColor" type="radio" value="color" checked> สี</label>
 <label class="choice"><input name="printColor" type="radio" value="grayscale"> ขาวดำ</label>
 </div></fieldset>
 <label class="choice enhance"><input id="enhanceLight" type="checkbox" checked><svg class="icon" aria-hidden="true"><use href="#i-light"/></svg> ลดเงาและแสงสะท้อน</label>
 </div>
+<div id="scanReview">
 <div class="review-grid">
 <div class="slot" id="frontSlot"><div class="slot-head"><strong>ด้านหน้า</strong><div class="row"><button type="button" class="icon-button" data-edit="front" aria-label="แก้ครอปด้านหน้า" title="แก้ครอป"><svg class="icon" aria-hidden="true"><use href="#i-crop"/></svg></button><button type="button" class="icon-button" data-retake="front" aria-label="ถ่ายด้านหน้าใหม่" title="ถ่ายใหม่"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></button></div></div><div class="preview" id="frontPreview"></div></div>
 <div class="slot" id="backSlot" hidden><div class="slot-head"><strong>ด้านหลัง</strong><div class="row"><button type="button" class="icon-button" data-edit="back" aria-label="แก้ครอปด้านหลัง" title="แก้ครอป"><svg class="icon" aria-hidden="true"><use href="#i-crop"/></svg></button><button type="button" class="icon-button" data-retake="back" aria-label="ถ่ายด้านหลังใหม่" title="ถ่ายใหม่"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></button></div></div><div class="preview" id="backPreview"></div></div>
+</div>
+</div>
+<div id="docReview" hidden>
+  <div class="doc-toolbar"><strong id="docCount"></strong><button id="addDocPage" type="button"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> เพิ่มหน้า</button></div>
+  <div class="doc-pages" id="docPages"></div>
+</div>
+<div id="photoReview" hidden>
+  <div class="photo-workspace">
+    <div class="photo-preview"><canvas id="photoPreview" aria-label="ตัวอย่างรูปติดบัตร"></canvas></div>
+    <div class="photo-controls">
+      <label>ขนาดรูป<select id="photoSize">
+        <option value="25x35">25 × 35 มม.</option>
+        <option value="35x45" selected>35 × 45 มม.</option>
+        <option value="40x60">40 × 60 มม.</option>
+      </select></label>
+      <label>ซูม<input id="photoZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+      <label>ซ้าย–ขวา<input id="photoX" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+      <label>ขึ้น–ลง<input id="photoY" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+      <button id="retakePhoto" type="button"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> เปลี่ยนรูป</button>
+      <button id="savePhotoJpeg" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> บันทึก JPG</button>
+      <p>6 รูปต่อ A4 · พิมพ์ที่ 100%</p>
+    </div>
+  </div>
 </div>
 <button id="save" type="button" class="primary save" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> บันทึก PDF · A4</button>
 </section>
@@ -103,25 +153,50 @@ const names = { front: 'ด้านหน้า', back: 'ด้านหลั�
 const pictures = {};
 let target = 'front';
 let both = false;
+let portrait = false;
+let documentMode = false;
+const documentPages = [];
+let photoSource;
 let stream;
 let pendingCamera = false;
 let fileSide = 'front';
+let fileMode = 'scan';
 let loadingImage = false;
 let printColor = 'color';
 let enhanceLight = true;
 let step = 1;
+let scanStep = 1;
+let photoStep = 2;
+let documentStep = 2;
 let started = false;
 const setStatus = message => { byId('status').textContent = message; };
-const readyToReview = () => Boolean(pictures.front && (!both || pictures.back));
+const activeMode = () => portrait ? 'photo' : documentMode ? 'document' : 'scan';
+const readyToReview = () => portrait ? Boolean(photoSource)
+  : documentMode ? documentPages.length > 0 : Boolean(pictures.front && (!both || pictures.back));
 const stepButtons = [...document.querySelectorAll('[data-step]')];
 
-function showStep(next) {
+function showStep(next, moveFocus = true) {
   step = next;
+  if (portrait) photoStep = next;
+  else if (documentMode) documentStep = next;
+  else scanStep = next;
   setStatus('');
   if (step !== 2 && stream) closeCamera();
   refresh();
-  stepButtons[step - 1].focus();
+  if (moveFocus) stepButtons[step - 1].focus();
 }
+
+function switchMode(mode) {
+  if (activeMode() === mode) return;
+  if (stream) closeCamera();
+  portrait = mode === 'photo';
+  documentMode = mode === 'document';
+  showStep(portrait ? photoStep : documentMode ? documentStep : scanStep, false);
+}
+byId('scanMode').addEventListener('click', () => switchMode('scan'));
+byId('photoMode').addEventListener('click', () => switchMode('photo'));
+byId('docMode').addEventListener('click', () => switchMode('document'));
+byId('addDocPage').addEventListener('click', () => showStep(2));
 
 byId('startCapture').addEventListener('click', () => {
   started = true;
@@ -130,7 +205,7 @@ byId('startCapture').addEventListener('click', () => {
 stepButtons.forEach(button => button.addEventListener('click', () => showStep(Number(button.dataset.step))));
 
 function refreshPreviews() {
-  for (const picture of Object.values(pictures)) {
+  for (const picture of [...Object.values(pictures), ...documentPages]) {
     picture.preview.src = imageDataForPrint(picture);
   }
 }
@@ -147,18 +222,36 @@ document.querySelectorAll('[name=printColor]').forEach(input => input.addEventLi
 }));
 
 function refresh() {
+  const scan = !portrait && !documentMode;
+  byId('scanMode').setAttribute('aria-pressed', String(scan));
+  byId('photoMode').setAttribute('aria-pressed', String(portrait));
+  byId('docMode').setAttribute('aria-pressed', String(documentMode));
+  byId('workflowSteps').toggleAttribute('data-portrait', !scan);
+  byId('workflowSteps').setAttribute('aria-label', portrait ? 'ขั้นตอนทำรูปติดบัตร'
+    : documentMode ? 'ขั้นตอนสแกนเอกสาร' : 'ขั้นตอนสแกนบัตรประชาชน');
   stepButtons.forEach((button, index) => {
     const number = index + 1;
     byId('step' + number).hidden = number !== step;
-    button.disabled = (number === 2 && !started) || (number === 3 && !readyToReview());
+    button.hidden = number === 1 && !scan;
+    button.disabled = (number === 2 && scan && !started) || (number === 3 && !readyToReview());
     button.toggleAttribute('data-done', number < step);
     if (number === step) button.setAttribute('aria-current', 'step');
     else button.removeAttribute('aria-current');
   });
   byId('backSlot').hidden = !both;
-  byId('captureTitle').textContent = 'ถ่าย' + names[target];
-  byId('capture').setAttribute('aria-label', 'ถ่าย' + names[target]);
-  byId('choose').setAttribute('aria-label', 'เลือกรูป' + names[target]);
+  byId('scanReview').hidden = !scan;
+  byId('printOptions').hidden = portrait;
+  byId('docReview').hidden = !documentMode;
+  byId('photoReview').hidden = !portrait;
+  byId('cameraStage').toggleAttribute('data-portrait', portrait);
+  byId('cameraStage').toggleAttribute('data-document', documentMode);
+  const subject = portrait ? 'รูปติดบัตร' : documentMode ? 'เอกสาร' : names[target];
+  byId('captureTitle').textContent = 'ถ่าย' + subject;
+  byId('capture').setAttribute('aria-label', 'ถ่าย' + subject);
+  byId('choose').setAttribute('aria-label', 'เลือกรูปสำหรับ' + subject);
+  byId('cameraPlaceholder').textContent = portrait
+    ? 'ใช้พื้นหลังเรียบและจัดใบหน้าให้อยู่กลางกรอบ'
+    : documentMode ? 'วางเอกสารให้เห็นครบทั้งสี่มุม' : 'เปิดกล้องแล้ววางบัตรให้พอดีกรอบ';
   byId('capture').disabled = !stream || video.readyState < 2 || loadingImage;
   byId('choose').disabled = loadingImage;
   byId('camera').disabled = pendingCamera;
@@ -189,14 +282,15 @@ function closeCamera() {
 }
 byId('camera').addEventListener('click', async () => {
   if (stream) { closeCamera(); return; }
+  const requestedMode = activeMode();
   pendingCamera = true;
   refresh();
   try {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera unavailable');
     stream = await navigator.mediaDevices.getUserMedia({
-      audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+      audio: false, video: { facingMode: { ideal: portrait ? 'user' : 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }
     });
-    if (step !== 2) { closeCamera(); return; }
+    if (step !== 2 || activeMode() !== requestedMode) { closeCamera(); return; }
     for (const track of stream.getVideoTracks()) {
       track.addEventListener('ended', () => { closeCamera(); setStatus('กล้องหยุดทำงาน เปิดกล้องอีกครั้งหรือเลือกรูปจากเครื่อง'); });
     }
@@ -306,10 +400,56 @@ function savePicture(side, canvas, original, vertices) {
   ctx.putImageData(frame, 0, 0);
   const enhanced = { color: enhancedColor, grayscale: encode() };
   const image = new Image();
-  pictures[side] = { color, grayscale, enhanced, width: canvas.width, height: canvas.height, preview: image, original, vertices };
+  const picture = { color, grayscale, enhanced, width: canvas.width, height: canvas.height, preview: image, original, vertices };
+  if (typeof side === 'number') {
+    documentPages[side] = picture;
+    renderDocumentPages();
+  } else {
+    pictures[side] = picture;
+    image.alt = 'รูปบัตรประชาชน' + names[side];
+    byId(side + 'Preview').replaceChildren(image);
+  }
   refreshPreviews();
-  image.alt = 'รูปบัตรประชาชน' + names[side];
-  byId(side + 'Preview').replaceChildren(image);
+}
+
+function renderDocumentPages() {
+  byId('docCount').textContent = documentPages.length + ' หน้า';
+  byId('docPages').replaceChildren(...documentPages.map((page, index) => {
+    const slot = document.createElement('div');
+    slot.className = 'slot';
+    const head = document.createElement('div');
+    head.className = 'slot-head';
+    const label = document.createElement('strong');
+    label.textContent = 'หน้า ' + (index + 1);
+    const actions = document.createElement('div');
+    actions.className = 'row';
+    const crop = document.createElement('button');
+    crop.type = 'button';
+    crop.textContent = 'แก้ครอป';
+    crop.setAttribute('aria-label', 'แก้ครอปหน้า ' + (index + 1));
+    crop.addEventListener('click', () => {
+      const { original, vertices } = page;
+      openCrop(index, original, 0, 0, original.width, original.height, 0, vertices);
+    });
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'ลบ';
+    remove.setAttribute('aria-label', 'ลบหน้า ' + (index + 1));
+    remove.addEventListener('click', () => {
+      documentPages.splice(index, 1);
+      renderDocumentPages();
+      if (!documentPages.length) showStep(2);
+      else byId('addDocPage').focus();
+    });
+    actions.append(crop, remove);
+    head.append(label, actions);
+    const preview = document.createElement('div');
+    preview.className = 'preview';
+    page.preview.alt = 'เอกสารหน้า ' + (index + 1);
+    preview.append(page.preview);
+    slot.append(head, preview);
+    return slot;
+  }));
 }
 
 const cropDialog = byId('cropDialog');
@@ -320,7 +460,7 @@ let cropSide;
 let initialPoints;
 let points;
 
-function detectCardEdges(rgba, width, height) {
+function detectCardEdges(rgba, width, height, isDocument = false) {
   const gray = new Float32Array(width * height);
   for (let i = 0; i < gray.length; i++) {
     gray[i] = 0.299 * rgba[i * 4] + 0.587 * rgba[i * 4 + 1] + 0.114 * rgba[i * 4 + 2];
@@ -356,7 +496,7 @@ function detectCardEdges(rgba, width, height) {
   const length = (i, j) => Math.hypot((corners[i][0] - corners[j][0]) * width,
     (corners[i][1] - corners[j][1]) * height);
   const ratio = (length(0, 1) + length(2, 3)) / (length(0, 3) + length(1, 2));
-  if (ratio < 1.05 || ratio > 2.45 || !perspectiveMap(corners)) return null;
+  if (ratio < (isDocument ? 0.4 : 1.05) || ratio > 2.45 || !perspectiveMap(corners)) return null;
   const center = [corners.reduce((sum, p) => sum + p[0], 0) / 4,
     corners.reduce((sum, p) => sum + p[1], 0) / 4];
   return corners.map(point => point.map((value, i) =>
@@ -400,12 +540,14 @@ function autoCrop() {
   sample.height = Math.max(1, Math.round(cropCanvas.height * factor));
   const ctx = sample.getContext('2d');
   ctx.drawImage(cropCanvas, 0, 0, sample.width, sample.height);
+  const isDocument = typeof cropSide === 'number';
   const detected = detectCardEdges(ctx.getImageData(0, 0, sample.width, sample.height).data,
-    sample.width, sample.height);
+    sample.width, sample.height, isDocument);
   points = detected || initialPoints.map(point => [...point]);
+  const subject = isDocument ? 'กระดาษ' : 'บัตร';
   byId('cropHint').textContent = detected
-    ? 'พบขอบบัตรแล้ว ตรวจกรอบก่อนกดใช้ภาพนี้'
-    : 'หาขอบบัตรได้ไม่ชัด ลากวงโปร่งให้ตรงกับมุมบัตรทั้งสี่';
+    ? 'พบขอบ' + subject + 'แล้ว ตรวจกรอบก่อนกดใช้ภาพนี้'
+    : 'หาขอบ' + subject + 'ได้ไม่ชัด ลากวงโปร่งให้ตรงกับทั้งสี่มุม';
   drawCorners();
 }
 
@@ -420,6 +562,7 @@ function drawCorners() {
 }
 
 function openCrop(side, source, x, y, width, height, inset, vertices) {
+  byId('cropTitle').textContent = typeof side === 'number' ? 'ครอปและปรับมุมเอกสาร' : 'ครอปและปรับมุมบัตร';
   const scale = Math.min(1, 2200 / Math.max(width, height));
   cropCanvas.width = Math.max(1, Math.round(width * scale));
   cropCanvas.height = Math.max(1, Math.round(height * scale));
@@ -487,7 +630,7 @@ function perspectiveMap(vertices) {
   };
 }
 
-function warpCard(source, map, width, height) {
+function warpCard(source, map, width, height, rounded = true) {
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -496,7 +639,7 @@ function warpCard(source, map, width, height) {
   const input = source.getContext('2d').getImageData(0, 0, sw, sh).data;
   const output = ctx.createImageData(width, height);
   const { a, b, c, d, e, f, g, h } = map;
-  const radius = width * 3.18 / 85.6;
+  const radius = rounded ? width * 3.18 / 85.6 : 0;
   let index = 0;
   for (let row = 0; row < height; row++) {
     const v = (row + 0.5) / height;
@@ -536,19 +679,23 @@ cropDialog.addEventListener('close', () => {
 byId('applyCrop').addEventListener('click', () => {
   const map = perspectiveMap(points);
   if (!map) {
-    byId('cropError').textContent = 'จัดจุดทั้งสี่ตามมุมบัตรโดยไม่ให้เส้นไขว้กัน';
+    byId('cropError').textContent = 'จัดจุดทั้งสี่ให้เส้นไม่ไขว้กัน';
     return;
   }
   const edge = (i, j) => Math.hypot(
     (points[i][0] - points[j][0]) * cropCanvas.width,
     (points[i][1] - points[j][1]) * cropCanvas.height);
-  const width = Math.max(2, Math.round(Math.max(edge(0, 1), edge(3, 2))));
-  const height = Math.max(1, Math.round(width * 53.98 / 85.6));
+  const isDocument = typeof cropSide === 'number';
+  const horizontal = Math.max(edge(0, 1), edge(3, 2));
+  const vertical = isDocument ? Math.max(edge(0, 3), edge(1, 2)) : horizontal * 53.98 / 85.6;
+  const limit = Math.min(1, 2200 / Math.max(horizontal, vertical));
+  const width = Math.max(2, Math.round(horizontal * limit));
+  const height = Math.max(1, Math.round(vertical * limit));
   const original = document.createElement('canvas');
   original.width = cropCanvas.width;
   original.height = cropCanvas.height;
   original.getContext('2d').drawImage(cropCanvas, 0, 0);
-  savePicture(cropSide, warpCard(cropCanvas, map, width, height), original, points);
+  savePicture(cropSide, warpCard(cropCanvas, map, width, height, !isDocument), original, points);
   cropDialog.close();
   if (readyToReview()) {
     showStep(3);
@@ -561,6 +708,14 @@ byId('applyCrop').addEventListener('click', () => {
 
 byId('capture').addEventListener('click', () => {
   if (!stream || video.readyState < 2) return;
+  if (portrait) {
+    usePortrait(video, video.videoWidth, video.videoHeight);
+    return;
+  }
+  if (documentMode) {
+    openCrop(documentPages.length, video, 0, 0, video.videoWidth, video.videoHeight, 0.08);
+    return;
+  }
   const view = video.getBoundingClientRect();
   const scale = Math.max(view.width / video.videoWidth, view.height / video.videoHeight);
   const width = view.width / scale;
@@ -569,11 +724,13 @@ byId('capture').addEventListener('click', () => {
 });
 byId('choose').addEventListener('click', () => {
   fileSide = target;
+  fileMode = activeMode();
   byId('file').click();
 });
 byId('file').addEventListener('change', async event => {
   const file = event.target.files[0];
   const side = fileSide;
+  const mode = fileMode;
   event.target.value = '';
   if (!file) return;
   loadingImage = true;
@@ -583,7 +740,10 @@ byId('file').addEventListener('change', async event => {
     const image = new Image();
     image.src = url;
     await image.decode();
-    if (step === 2) openCrop(side, image, 0, 0, image.naturalWidth, image.naturalHeight, 0);
+    if (step !== 2 || activeMode() !== mode) return;
+    if (mode === 'photo') usePortrait(image, image.naturalWidth, image.naturalHeight);
+    else if (mode === 'document') openCrop(documentPages.length, image, 0, 0, image.naturalWidth, image.naturalHeight, 0);
+    else openCrop(side, image, 0, 0, image.naturalWidth, image.naturalHeight, 0);
   } catch {
     setStatus('เปิดรูปนี้ไม่ได้ ลองเลือกรูป JPG หรือ PNG');
   } finally {
@@ -592,7 +752,71 @@ byId('file').addEventListener('change', async event => {
     refresh();
   }
 });
-function makePdf(images) {
+const photoSize = () => byId('photoSize').value.split('x').map(Number);
+
+function portraitCrop(width, height, aspect, zoom, x, y) {
+  const cropWidth = Math.min(width, height * aspect) / zoom;
+  const cropHeight = cropWidth / aspect;
+  return [(width - cropWidth) * x, (height - cropHeight) * y, cropWidth, cropHeight];
+}
+
+function drawPortrait() {
+  if (!photoSource) return;
+  const [width, height] = photoSize();
+  const canvas = byId('photoPreview');
+  const zoom = Number(byId('photoZoom').value);
+  const x = Number(byId('photoX').value);
+  const y = Number(byId('photoY').value);
+  const crop = portraitCrop(photoSource.width, photoSource.height, width / height, zoom, x, y);
+  canvas.width = Math.round(width / 25.4 * 300);
+  canvas.height = Math.round(height / 25.4 * 300);
+  const ctx = canvas.getContext('2d', { alpha: false });
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(photoSource, ...crop, 0, 0, canvas.width, canvas.height);
+}
+
+function usePortrait(source, width, height) {
+  const scale = Math.min(1, 2400 / Math.max(width, height));
+  photoSource = document.createElement('canvas');
+  photoSource.width = Math.max(1, Math.round(width * scale));
+  photoSource.height = Math.max(1, Math.round(height * scale));
+  const ctx = photoSource.getContext('2d', { alpha: false });
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, photoSource.width, photoSource.height);
+  ctx.drawImage(source, 0, 0, photoSource.width, photoSource.height);
+  byId('photoZoom').value = 1;
+  byId('photoX').value = byId('photoY').value = 0.5;
+  drawPortrait();
+  showStep(3);
+}
+
+for (const id of ['photoSize', 'photoZoom', 'photoX', 'photoY']) {
+  byId(id).addEventListener('input', drawPortrait);
+}
+byId('retakePhoto').addEventListener('click', () => showStep(2));
+byId('savePhotoJpeg').addEventListener('click', () => {
+  downloadFile(byId('photoPreview').toDataURL('image/jpeg', 0.95), 'portrait-' + byId('photoSize').value + 'mm.jpg');
+});
+
+function photoSheetCommands(size, pageWidth, pageHeight, mm) {
+  const [width, height] = size.map(value => value * mm);
+  const gap = 4 * mm;
+  const startX = (pageWidth - width * 3 - gap * 2) / 2;
+  let commands = '';
+  for (let row = 0; row < 2; row++) {
+    for (let column = 0; column < 3; column++) {
+      const x = startX + column * (width + gap);
+      const y = pageHeight - 22 * mm - height - row * (height + gap);
+      commands += 'q ' + width.toFixed(3) + ' 0 0 ' + height.toFixed(3) + ' ' +
+        x.toFixed(3) + ' ' + y.toFixed(3) + ' cm /Im0 Do Q\n';
+      commands += 'q 0.65 G 0.25 w ' + x.toFixed(3) + ' ' + y.toFixed(3) + ' ' +
+        width.toFixed(3) + ' ' + height.toFixed(3) + ' re S Q\n';
+    }
+  }
+  return commands;
+}
+
+function makePdf(images, sizeMm, multiPage = false) {
   const encoder = new TextEncoder();
   const parts = [];
   const offsets = [0];
@@ -611,26 +835,51 @@ function makePdf(images) {
   const pageWidth = 595.276;
   const pageHeight = 841.89;
   const mm = 72 / 25.4;
-  add('%PDF-1.4\n');
-  object('<< /Type /Catalog /Pages 2 0 R >>');
-  object('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
-  const resources = images.map((_, index) => '/Im' + index + ' ' + (5 + index) + ' 0 R').join(' ');
-  object('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageWidth + ' ' + pageHeight +
-    '] /Resources << /XObject << ' + resources + ' >> >> /Contents 4 0 R >>');
-  const commands = images.map((image, index) => {
-    const scale = mm * Math.min(85.6 / image.width, 53.98 / image.height);
-    const width = image.width * scale;
-    const height = image.height * scale;
-    const x = (pageWidth - width) / 2;
-    const y = pageHeight - mm * (24 + 66 * index + 53.98 / 2) - height / 2;
-    return 'q ' + width.toFixed(3) + ' 0 0 ' + height.toFixed(3) + ' ' + x.toFixed(3) + ' ' + y.toFixed(3) + ' cm /Im' + index + ' Do Q\n';
-  }).join('');
-  const content = encoder.encode(commands);
-  object('<< /Length ' + content.length + ' >>', content);
-  for (const image of images) {
-    const jpeg = Uint8Array.from(atob(imageDataForPrint(image).split(',')[1]), char => char.charCodeAt(0));
+  const writeImage = image => {
+    const data = sizeMm ? image.data : imageDataForPrint(image);
+    const jpeg = Uint8Array.from(atob(data.split(',')[1]), char => char.charCodeAt(0));
     object('<< /Type /XObject /Subtype /Image /Width ' + image.width + ' /Height ' + image.height +
       ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>', jpeg);
+  };
+  add('%PDF-1.4\n');
+  object('<< /Type /Catalog /Pages 2 0 R >>');
+  if (multiPage) {
+    const kids = images.map((_, index) => (3 + index * 3) + ' 0 R').join(' ');
+    object('<< /Type /Pages /Kids [' + kids + '] /Count ' + images.length + ' >>');
+    images.forEach((image, index) => {
+      const imageId = 5 + index * 3;
+      const landscape = image.width > image.height;
+      const w = landscape ? pageHeight : pageWidth;
+      const h = landscape ? pageWidth : pageHeight;
+      const margin = 8 * mm;
+      const scale = Math.min((w - margin * 2) / image.width, (h - margin * 2) / image.height);
+      const width = image.width * scale;
+      const height = image.height * scale;
+      const x = (w - width) / 2;
+      const y = (h - height) / 2;
+      object('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + w + ' ' + h +
+        '] /Resources << /XObject << /Im0 ' + imageId + ' 0 R >> >> /Contents ' + (imageId - 1) + ' 0 R >>');
+      const content = encoder.encode('q ' + width.toFixed(3) + ' 0 0 ' + height.toFixed(3) + ' ' +
+        x.toFixed(3) + ' ' + y.toFixed(3) + ' cm /Im0 Do Q\n');
+      object('<< /Length ' + content.length + ' >>', content);
+      writeImage(image);
+    });
+  } else {
+    object('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    const resources = images.map((_, index) => '/Im' + index + ' ' + (5 + index) + ' 0 R').join(' ');
+    object('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageWidth + ' ' + pageHeight +
+      '] /Resources << /XObject << ' + resources + ' >> >> /Contents 4 0 R >>');
+    const commands = sizeMm ? photoSheetCommands(sizeMm, pageWidth, pageHeight, mm) : images.map((image, index) => {
+      const scale = mm * Math.min(85.6 / image.width, 53.98 / image.height);
+      const width = image.width * scale;
+      const height = image.height * scale;
+      const x = (pageWidth - width) / 2;
+      const y = pageHeight - mm * (24 + 66 * index + 53.98 / 2) - height / 2;
+      return 'q ' + width.toFixed(3) + ' 0 0 ' + height.toFixed(3) + ' ' + x.toFixed(3) + ' ' + y.toFixed(3) + ' cm /Im' + index + ' Do Q\n';
+    }).join('');
+    const content = encoder.encode(commands);
+    object('<< /Length ' + content.length + ' >>', content);
+    for (const image of images) writeImage(image);
   }
   const xref = size;
   add('xref\n0 ' + offsets.length + '\n0000000000 65535 f \n');
@@ -638,16 +887,25 @@ function makePdf(images) {
   add('trailer\n<< /Size ' + offsets.length + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
   return new Blob(parts, { type: 'application/pdf' });
 }
-byId('save').addEventListener('click', () => {
-  const pdf = makePdf(both ? [pictures.front, pictures.back] : [pictures.front]);
-  const url = URL.createObjectURL(pdf);
+function downloadFile(url, name) {
   const link = document.createElement('a');
   link.href = url;
-  const sides = both ? 'front-back' : 'front';
-  link.download = 'id-card-' + sides + (printColor === 'grayscale' ? '-bw' : '') + '.pdf';
+  link.download = name;
   document.body.append(link);
   link.click();
   link.remove();
+}
+byId('save').addEventListener('click', () => {
+  const canvas = byId('photoPreview');
+  const pdf = portrait
+    ? makePdf([{ data: canvas.toDataURL('image/jpeg', 0.95), width: canvas.width, height: canvas.height }], photoSize())
+    : documentMode ? makePdf(documentPages, null, true)
+    : makePdf(both ? [pictures.front, pictures.back] : [pictures.front]);
+  const url = URL.createObjectURL(pdf);
+  const sides = both ? 'front-back' : 'front';
+  const filename = portrait ? 'portrait-' + byId('photoSize').value + 'mm.pdf'
+    : (documentMode ? 'document' : 'id-card-' + sides) + (printColor === 'grayscale' ? '-bw' : '') + '.pdf';
+  downloadFile(url, filename);
   setTimeout(() => URL.revokeObjectURL(url), 30000);
   setStatus('สร้าง PDF แล้ว ตรวจสอบไฟล์ในรายการดาวน์โหลด');
 });
@@ -655,4 +913,3 @@ refresh();
 </script>
 </body>
 </html>
-
