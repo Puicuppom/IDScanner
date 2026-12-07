@@ -20,10 +20,17 @@ dialog{border:1px solid #d5dfea;border-radius:18px;padding:1rem;width:min(94vw,7
 <style>
 .sprite{position:absolute}.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}header{padding-block:1.35rem}main{max-width:760px;display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}.steps button{min-width:0;display:grid;justify-items:center;gap:.2rem;padding:.55rem .2rem;font-size:.88rem}.steps button[aria-current]{background:#dcf8f2;border-color:#138775;color:#086b5d}.steps .icon{width:1.45rem;height:1.45rem}.icon-button{min-width:44px;min-height:44px;display:grid;place-items:center}.review-grid:has(#backSlot:not([hidden])){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.slot-head .row{gap:.25rem}.status{margin:0}.status:empty{display:none}@media(max-width:530px){.review-grid:has(#backSlot:not([hidden])){grid-template-columns:1fr}}
 </style>
+<style>
+.steps{position:relative;gap:0;isolation:isolate}.steps::before{content:"";position:absolute;left:16.67%;right:16.67%;top:23px;height:2px;background:#c9d6e4;z-index:-1}.steps button{background:transparent;border:0;padding:0;gap:.35rem}.steps button[aria-current]{background:transparent}.steps button:disabled{opacity:.65}.steps .node{display:grid;place-items:center;width:48px;height:48px;border:2px solid #c9d6e4;border-radius:50%;background:#f7fafc}.steps button[aria-current] .node{background:#086b5d;border-color:#086b5d;color:#fff}.steps button[data-done] .node{background:#dcf8f2;border-color:#138775;color:#086b5d}.steps button[data-done]::after{content:"";position:absolute;top:23px;margin-left:33.33%;width:33.33%;height:2px;background:#138775;z-index:-1;pointer-events:none}
+.mode-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.mode-options .choice{position:relative;justify-content:center;flex-direction:column;min-height:94px;gap:.3rem}.mode-options .icon{width:2rem;height:2rem}.mode-options input{position:absolute;opacity:0;width:1px;height:1px}.mode-options .choice:has(:focus-visible){outline:3px solid #137ee0;outline-offset:2px}.review-options{display:flex;align-items:end;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.75rem}.review-options fieldset{margin:0}.enhance{white-space:nowrap;font-weight:600}.enhance .icon{color:#086b5d}
+.steps button[data-done]::after{margin-left:0}.steps button[data-step="1"]::after{left:16.67%}.steps button[data-step="2"]::after{left:50%}
+</style>
 </head>
 <body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="1.5"/><path d="M5.5 15c0-2.5 5-2.5 5 0M13 10h5m-5 4h4"/></symbol>
+<symbol id="i-two-cards" viewBox="0 0 24 24"><rect x="2.5" y="7" width="15" height="12" rx="2"/><path d="M7 4h12.5a2 2 0 0 1 2 2v9M6 12h2m-2 3h7"/></symbol>
+<symbol id="i-light" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="3.5"/></symbol>
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
 <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
 <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 3v15h15M3 6h15v15"/></symbol>
@@ -33,14 +40,14 @@ dialog{border:1px solid #d5dfea;border-radius:18px;padding:1rem;width:min(94vw,7
 <header><h1>สแกนบัตรประชาชน</h1></header>
 <main>
 <nav class="steps" aria-label="ขั้นตอนสแกน">
-<button type="button" data-step="1" aria-current="step"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg><span>1 เลือกด้าน</span></button>
-<button type="button" data-step="2" disabled><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>2 ถ่ายรูป</span></button>
-<button type="button" data-step="3" disabled><svg class="icon" aria-hidden="true"><use href="#i-review"/></svg><span>3 ตรวจรูป</span></button>
+<button type="button" data-step="1" aria-current="step"><span class="node"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span><span>เลือกด้าน</span></button>
+<button type="button" data-step="2" disabled><span class="node"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></span><span>ถ่ายรูป</span></button>
+<button type="button" data-step="3" disabled><span class="node"><svg class="icon" aria-hidden="true"><use href="#i-review"/></svg></span><span>ตรวจรูป</span></button>
 </nav>
 <section class="panel" id="step1" aria-label="เลือกด้าน">
-<fieldset><legend>สแกนด้านไหน</legend><div class="row">
-<label class="choice"><input name="mode" type="radio" value="front" checked> ด้านหน้า</label>
-<label class="choice"><input name="mode" type="radio" value="both"> หน้าและหลัง</label>
+<fieldset><legend>เลือกด้านบัตร</legend><div class="mode-options">
+<label class="choice"><input name="mode" type="radio" value="front" checked><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg><span>ด้านหน้า</span></label>
+<label class="choice"><input name="mode" type="radio" value="both"><svg class="icon" aria-hidden="true"><use href="#i-two-cards"/></svg><span>หน้าและหลัง</span></label>
 </div></fieldset>
 <button id="startCapture" class="primary" type="button">เริ่มสแกน</button>
 </section>
@@ -55,10 +62,13 @@ dialog{border:1px solid #d5dfea;border-radius:18px;padding:1rem;width:min(94vw,7
 <input hidden id="file" type="file" accept="image/*">
 </section>
 <section class="panel" id="step3" aria-label="ตรวจรูปก่อนบันทึก" hidden>
+<div class="review-options">
 <fieldset><legend>โหมดพิมพ์</legend><div class="row">
 <label class="choice"><input name="printColor" type="radio" value="color" checked> สี</label>
 <label class="choice"><input name="printColor" type="radio" value="grayscale"> ขาวดำ</label>
 </div></fieldset>
+<label class="choice enhance"><input id="enhanceLight" type="checkbox" checked><svg class="icon" aria-hidden="true"><use href="#i-light"/></svg> ลดเงาและแสงสะท้อน</label>
+</div>
 <div class="review-grid">
 <div class="slot" id="frontSlot"><div class="slot-head"><strong>ด้านหน้า</strong><div class="row"><button type="button" class="icon-button" data-edit="front" aria-label="แก้ครอปด้านหน้า" title="แก้ครอป"><svg class="icon" aria-hidden="true"><use href="#i-crop"/></svg></button><button type="button" class="icon-button" data-retake="front" aria-label="ถ่ายด้านหน้าใหม่" title="ถ่ายใหม่"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></button></div></div><div class="preview" id="frontPreview"></div></div>
 <div class="slot" id="backSlot" hidden><div class="slot-head"><strong>ด้านหลัง</strong><div class="row"><button type="button" class="icon-button" data-edit="back" aria-label="แก้ครอปด้านหลัง" title="แก้ครอป"><svg class="icon" aria-hidden="true"><use href="#i-crop"/></svg></button><button type="button" class="icon-button" data-retake="back" aria-label="ถ่ายด้านหลังใหม่" title="ถ่ายใหม่"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></button></div></div><div class="preview" id="backPreview"></div></div>
@@ -98,6 +108,7 @@ let pendingCamera = false;
 let fileSide = 'front';
 let loadingImage = false;
 let printColor = 'color';
+let enhanceLight = true;
 let step = 1;
 let started = false;
 const setStatus = message => { byId('status').textContent = message; };
@@ -120,9 +131,16 @@ stepButtons.forEach(button => button.addEventListener('click', () => showStep(Nu
 
 function refreshPreviews() {
   for (const picture of Object.values(pictures)) {
-    picture.preview.src = picture[printColor];
+    picture.preview.src = imageDataForPrint(picture);
   }
 }
+function imageDataForPrint(picture) {
+  return (enhanceLight ? picture.enhanced : picture)[printColor];
+}
+byId('enhanceLight').addEventListener('change', event => {
+  enhanceLight = event.target.checked;
+  refreshPreviews();
+});
 document.querySelectorAll('[name=printColor]').forEach(input => input.addEventListener('change', () => {
   printColor = input.value;
   refreshPreviews();
@@ -133,6 +151,7 @@ function refresh() {
     const number = index + 1;
     byId('step' + number).hidden = number !== step;
     button.disabled = (number === 2 && !started) || (number === 3 && !readyToReview());
+    button.toggleAttribute('data-done', number < step);
     if (number === step) button.setAttribute('aria-current', 'step');
     else button.removeAttribute('aria-current');
   });
@@ -202,15 +221,92 @@ function grayscalePixels(pixels) {
   }
 }
 
+function balanceLighting(pixels, width, height) {
+  const columns = 16, rows = 10;
+  const field = new Float32Array(columns * rows);
+  const histogram = new Uint32Array(256);
+  const luminance = index => 0.299 * pixels[index] + 0.587 * pixels[index + 1] + 0.114 * pixels[index + 2];
+  const radiusX = Math.max(1, Math.round(width / columns * 0.8));
+  const radiusY = Math.max(1, Math.round(height / rows * 0.8));
+  const stride = Math.max(1, Math.floor(Math.min(width, height) / 220));
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < columns; col++) {
+      histogram.fill(0);
+      const cx = (col + 0.5) * width / columns;
+      const cy = (row + 0.5) * height / rows;
+      let count = 0;
+      for (let y = Math.max(0, Math.floor(cy - radiusY)); y < Math.min(height, cy + radiusY); y += stride) {
+        for (let x = Math.max(0, Math.floor(cx - radiusX)); x < Math.min(width, cx + radiusX); x += stride) {
+          histogram[Math.round(luminance((y * width + x) * 4))]++;
+          count++;
+        }
+      }
+      let level = 0, total = histogram[0];
+      while (total < count * 0.82 && level < 255) total += histogram[++level];
+      field[row * columns + col] = level;
+    }
+  }
+  const sorted = [...field].sort((a, b) => a - b);
+  const reference = Math.min(242, sorted[Math.floor(sorted.length * 0.72)]);
+  const smooth = field.map((level, i) => {
+    const x = i % columns, y = Math.floor(i / columns);
+    let total = level * 4, weight = 4;
+    for (let row = Math.max(0, y - 1); row <= Math.min(rows - 1, y + 1); row++) {
+      for (let col = Math.max(0, x - 1); col <= Math.min(columns - 1, x + 1); col++) {
+        if (col === x && row === y) continue;
+        total += field[row * columns + col];
+        weight++;
+      }
+    }
+    return total / weight;
+  });
+  const radius = width * 3.18 / 85.6;
+  for (let y = 0; y < height; y++) {
+    const gy = Math.max(0, Math.min(rows - 1, y * rows / height - 0.5));
+    const top = Math.floor(gy), bottom = Math.min(rows - 1, top + 1), fy = gy - top;
+    for (let x = 0; x < width; x++) {
+      const index = (y * width + x) * 4;
+      const cornerX = Math.min(x, width - 1 - x);
+      const cornerY = Math.min(y, height - 1 - y);
+      if (cornerX < radius && cornerY < radius) continue;
+      const gx = Math.max(0, Math.min(columns - 1, x * columns / width - 0.5));
+      const left = Math.floor(gx), right = Math.min(columns - 1, left + 1), fx = gx - left;
+      const topLight = smooth[top * columns + left] * (1 - fx) + smooth[top * columns + right] * fx;
+      const bottomLight = smooth[bottom * columns + left] * (1 - fx) + smooth[bottom * columns + right] * fx;
+      const localLight = topLight * (1 - fy) + bottomLight * fy;
+      const gain = 1 + Math.min(0.58, Math.max(0, reference - localLight - 10) / Math.max(70, localLight));
+      const brightness = luminance(index);
+      const colorRange = Math.max(pixels[index], pixels[index + 1], pixels[index + 2]) -
+        Math.min(pixels[index], pixels[index + 1], pixels[index + 2]);
+      const glare = Math.min(22, Math.max(0, brightness - Math.max(226, reference + 5, localLight + 4)) * 0.7)
+        * Math.max(0, 1 - colorRange / 38);
+      for (let channel = 0; channel < 3; channel++) {
+        const value = pixels[index + channel];
+        const lift = value * (gain - 1);
+        pixels[index + channel] = value + Math.min(lift, Math.max(0, 249 - value) * 0.85) - glare;
+      }
+    }
+  }
+}
+
 function savePicture(side, canvas, original, vertices) {
   const ctx = canvas.getContext('2d');
-  const color = canvas.toDataURL('image/jpeg', 0.94);
+  const encode = () => canvas.toDataURL('image/jpeg', 0.94);
   const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const color = encode();
+  const grayFrame = ctx.createImageData(canvas.width, canvas.height);
+  grayFrame.data.set(frame.data);
+  grayscalePixels(grayFrame.data);
+  ctx.putImageData(grayFrame, 0, 0);
+  const grayscale = encode();
+  balanceLighting(frame.data, canvas.width, canvas.height);
+  ctx.putImageData(frame, 0, 0);
+  const enhancedColor = encode();
   grayscalePixels(frame.data);
   ctx.putImageData(frame, 0, 0);
-  const grayscale = canvas.toDataURL('image/jpeg', 0.94);
+  const enhanced = { color: enhancedColor, grayscale: encode() };
   const image = new Image();
-  pictures[side] = { color, grayscale, width: canvas.width, height: canvas.height, preview: image, original, vertices };
+  pictures[side] = { color, grayscale, enhanced, width: canvas.width, height: canvas.height, preview: image, original, vertices };
   refreshPreviews();
   image.alt = 'รูปบัตรประชาชน' + names[side];
   byId(side + 'Preview').replaceChildren(image);
@@ -532,7 +628,7 @@ function makePdf(images) {
   const content = encoder.encode(commands);
   object('<< /Length ' + content.length + ' >>', content);
   for (const image of images) {
-    const jpeg = Uint8Array.from(atob(image[printColor].split(',')[1]), char => char.charCodeAt(0));
+    const jpeg = Uint8Array.from(atob(imageDataForPrint(image).split(',')[1]), char => char.charCodeAt(0));
     object('<< /Type /XObject /Subtype /Image /Width ' + image.width + ' /Height ' + image.height +
       ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>', jpeg);
   }
