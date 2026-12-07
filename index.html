@@ -17,37 +17,55 @@
 <style>
 dialog{border:1px solid #d5dfea;border-radius:18px;padding:1rem;width:min(94vw,760px);max-height:94dvh;color:inherit}dialog::backdrop{background:#101d2fbb}.crop-stage{position:relative;width:fit-content;max-width:100%;margin:1rem auto;touch-action:none}.crop-stage canvas{display:block;max-width:100%;max-height:54dvh;width:auto;height:auto;border-radius:7px}.crop-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.crop-corner{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;padding:0;border:2px solid #086b5d;border-radius:50%;background:#fff;color:#086b5d;cursor:grab;touch-action:none}.crop-corner:active{cursor:grabbing}#cropError{color:#9f2828}
 </style>
+<style>
+.sprite{position:absolute}.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}header{padding-block:1.35rem}main{max-width:760px;display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}.steps button{min-width:0;display:grid;justify-items:center;gap:.2rem;padding:.55rem .2rem;font-size:.88rem}.steps button[aria-current]{background:#dcf8f2;border-color:#138775;color:#086b5d}.steps .icon{width:1.45rem;height:1.45rem}.icon-button{min-width:44px;min-height:44px;display:grid;place-items:center}.review-grid:has(#backSlot:not([hidden])){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.slot-head .row{gap:.25rem}.status{margin:0}.status:empty{display:none}@media(max-width:530px){.review-grid:has(#backSlot:not([hidden])){grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<header><h1>สแกนบัตรประชาชน</h1><p>ถ่ายรูปบัตรแล้วบันทึกเป็น PDF ขนาด A4 พร้อมพิมพ์</p></header>
+<svg width="0" height="0" class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="1.5"/><path d="M5.5 15c0-2.5 5-2.5 5 0M13 10h5m-5 4h4"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 3v15h15M3 6h15v15"/></symbol>
+<symbol id="i-review" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+</svg>
+<header><h1>สแกนบัตรประชาชน</h1></header>
 <main>
-<section class="panel" aria-labelledby="captureTitle">
-<h2 id="captureTitle">ถ่ายหรือเลือกรูปบัตร</h2>
-<fieldset><legend>ด้านที่ต้องการสแกน</legend><div class="row">
-<label class="choice"><input name="mode" type="radio" value="front" checked> ด้านหน้าอย่างเดียว</label>
-<label class="choice"><input name="mode" type="radio" value="both"> ด้านหน้าและด้านหลัง</label>
+<nav class="steps" aria-label="ขั้นตอนสแกน">
+<button type="button" data-step="1" aria-current="step"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg><span>1 เลือกด้าน</span></button>
+<button type="button" data-step="2" disabled><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>2 ถ่ายรูป</span></button>
+<button type="button" data-step="3" disabled><svg class="icon" aria-hidden="true"><use href="#i-review"/></svg><span>3 ตรวจรูป</span></button>
+</nav>
+<section class="panel" id="step1" aria-label="เลือกด้าน">
+<fieldset><legend>สแกนด้านไหน</legend><div class="row">
+<label class="choice"><input name="mode" type="radio" value="front" checked> ด้านหน้า</label>
+<label class="choice"><input name="mode" type="radio" value="both"> หน้าและหลัง</label>
 </div></fieldset>
+<button id="startCapture" class="primary" type="button">เริ่มสแกน</button>
+</section>
+<section class="panel" id="step2" aria-labelledby="captureTitle" hidden>
+<h2 id="captureTitle">ถ่ายด้านหน้า</h2>
 <div class="stage"><p id="cameraPlaceholder">เปิดกล้องแล้ววางบัตรให้พอดีกรอบ</p><video id="video" playsinline muted hidden></video></div>
 <div class="row actions">
-<button id="camera" type="button">เปิดกล้อง</button>
-<button id="capture" class="primary" type="button" disabled>ถ่ายด้านหน้า</button>
-<button id="choose" type="button">เลือกรูปด้านหน้า</button>
+<button id="camera" type="button"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span id="cameraLabel">เปิดกล้อง</span></button>
+<button id="capture" class="primary" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> ถ่าย</button>
+<button id="choose" type="button"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg> เลือกรูป</button>
 </div>
 <input hidden id="file" type="file" accept="image/*">
-<p class="hint">จัดบัตรให้ตรงกรอบและหลบแสงสะท้อน ภาพจะประมวลผลในเครื่องของคุณ</p>
-<p class="status" id="status" role="status"></p>
 </section>
-<section class="panel" aria-labelledby="previewTitle">
-<h2 id="previewTitle">ตรวจรูปก่อนบันทึก</h2>
-<fieldset><legend>โหมดสีสำหรับพิมพ์</legend><div class="row">
+<section class="panel" id="step3" aria-label="ตรวจรูปก่อนบันทึก" hidden>
+<fieldset><legend>โหมดพิมพ์</legend><div class="row">
 <label class="choice"><input name="printColor" type="radio" value="color" checked> สี</label>
 <label class="choice"><input name="printColor" type="radio" value="grayscale"> ขาวดำ</label>
 </div></fieldset>
-<div class="slot" id="frontSlot"><div class="slot-head"><strong>ด้านหน้า</strong><button type="button" data-side="front" disabled>กำลังเลือก</button></div><div class="preview" id="frontPreview"><span>ยังไม่มีรูปด้านหน้า</span></div></div>
-<div class="slot" id="backSlot" hidden><div class="slot-head"><strong>ด้านหลัง</strong><button type="button" data-side="back">เลือกด้านนี้</button></div><div class="preview" id="backPreview"><span>ยังไม่มีรูปด้านหลัง</span></div></div>
-<button id="save" type="button" class="primary save" disabled>บันทึก PDF</button>
-<p class="hint">ภาพบัตรจัดวางบน A4 หน้าเดียว ตั้งค่าพิมพ์ที่ 100% เพื่อให้กรอบภาพมีขนาดเท่าบัตรจริง</p>
+<div class="review-grid">
+<div class="slot" id="frontSlot"><div class="slot-head"><strong>ด้านหน้า</strong><div class="row"><button type="button" class="icon-button" data-edit="front" aria-label="แก้ครอปด้านหน้า" title="แก้ครอป"><svg class="icon" aria-hidden="true"><use href="#i-crop"/></svg></button><button type="button" class="icon-button" data-retake="front" aria-label="ถ่ายด้านหน้าใหม่" title="ถ่ายใหม่"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></button></div></div><div class="preview" id="frontPreview"></div></div>
+<div class="slot" id="backSlot" hidden><div class="slot-head"><strong>ด้านหลัง</strong><div class="row"><button type="button" class="icon-button" data-edit="back" aria-label="แก้ครอปด้านหลัง" title="แก้ครอป"><svg class="icon" aria-hidden="true"><use href="#i-crop"/></svg></button><button type="button" class="icon-button" data-retake="back" aria-label="ถ่ายด้านหลังใหม่" title="ถ่ายใหม่"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></button></div></div><div class="preview" id="backPreview"></div></div>
+</div>
+<button id="save" type="button" class="primary save" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> บันทึก PDF · A4</button>
 </section>
+<p class="status" id="status" role="status"></p>
 </main>
 <dialog id="cropDialog" aria-labelledby="cropTitle">
   <h2 id="cropTitle">ครอปและปรับมุมบัตร</h2>
@@ -80,7 +98,25 @@ let pendingCamera = false;
 let fileSide = 'front';
 let loadingImage = false;
 let printColor = 'color';
+let step = 1;
+let started = false;
 const setStatus = message => { byId('status').textContent = message; };
+const readyToReview = () => Boolean(pictures.front && (!both || pictures.back));
+const stepButtons = [...document.querySelectorAll('[data-step]')];
+
+function showStep(next) {
+  step = next;
+  setStatus('');
+  if (step !== 2 && stream) closeCamera();
+  refresh();
+  stepButtons[step - 1].focus();
+}
+
+byId('startCapture').addEventListener('click', () => {
+  started = true;
+  showStep(readyToReview() ? 3 : 2);
+});
+stepButtons.forEach(button => button.addEventListener('click', () => showStep(Number(button.dataset.step))));
 
 function refreshPreviews() {
   for (const picture of Object.values(pictures)) {
@@ -93,30 +129,38 @@ document.querySelectorAll('[name=printColor]').forEach(input => input.addEventLi
 }));
 
 function refresh() {
+  stepButtons.forEach((button, index) => {
+    const number = index + 1;
+    byId('step' + number).hidden = number !== step;
+    button.disabled = (number === 2 && !started) || (number === 3 && !readyToReview());
+    if (number === step) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  });
   byId('backSlot').hidden = !both;
-  byId('capture').textContent = 'ถ่าย' + names[target];
-  byId('choose').textContent = 'เลือกรูป' + names[target];
+  byId('captureTitle').textContent = 'ถ่าย' + names[target];
+  byId('capture').setAttribute('aria-label', 'ถ่าย' + names[target]);
+  byId('choose').setAttribute('aria-label', 'เลือกรูป' + names[target]);
   byId('capture').disabled = !stream || video.readyState < 2 || loadingImage;
   byId('choose').disabled = loadingImage;
   byId('camera').disabled = pendingCamera;
-  byId('camera').textContent = pendingCamera ? 'กำลังเปิดกล้อง…' : stream ? 'ปิดกล้อง' : 'เปิดกล้อง';
+  byId('cameraLabel').textContent = pendingCamera ? 'กำลังเปิด…' : stream ? 'ปิดกล้อง' : 'เปิดกล้อง';
   byId('cameraPlaceholder').hidden = Boolean(stream);
   video.hidden = !stream;
-  byId('save').disabled = loadingImage || !pictures.front || (both && !pictures.back);
-  document.querySelectorAll('[data-side]').forEach(button => {
-    const side = button.dataset.side;
-    button.disabled = side === target;
-    button.textContent = side === target ? 'กำลังเลือก' : 'เลือกด้านนี้';
-  });
+  byId('save').disabled = loadingImage || !readyToReview();
 }
 document.querySelectorAll('[name=mode]').forEach(input => input.addEventListener('change', () => {
   both = input.value === 'both';
   target = both && pictures.front && !pictures.back ? 'back' : 'front';
   refresh();
 }));
-document.querySelectorAll('[data-side]').forEach(button => button.addEventListener('click', () => {
-  target = button.dataset.side;
-  refresh();
+document.querySelectorAll('[data-retake]').forEach(button => button.addEventListener('click', () => {
+  target = button.dataset.retake;
+  showStep(2);
+}));
+document.querySelectorAll('[data-edit]').forEach(button => button.addEventListener('click', () => {
+  const side = button.dataset.edit;
+  const { original, vertices } = pictures[side];
+  openCrop(side, original, 0, 0, original.width, original.height, 0, vertices);
 }));
 function closeCamera() {
   if (stream) stream.getTracks().forEach(track => track.stop());
@@ -133,6 +177,7 @@ byId('camera').addEventListener('click', async () => {
     stream = await navigator.mediaDevices.getUserMedia({
       audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }
     });
+    if (step !== 2) { closeCamera(); return; }
     for (const track of stream.getVideoTracks()) {
       track.addEventListener('ended', () => { closeCamera(); setStatus('กล้องหยุดทำงาน เปิดกล้องอีกครั้งหรือเลือกรูปจากเครื่อง'); });
     }
@@ -157,7 +202,7 @@ function grayscalePixels(pixels) {
   }
 }
 
-function savePicture(side, canvas) {
+function savePicture(side, canvas, original, vertices) {
   const ctx = canvas.getContext('2d');
   const color = canvas.toDataURL('image/jpeg', 0.94);
   const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -165,13 +210,10 @@ function savePicture(side, canvas) {
   ctx.putImageData(frame, 0, 0);
   const grayscale = canvas.toDataURL('image/jpeg', 0.94);
   const image = new Image();
-  pictures[side] = { color, grayscale, width: canvas.width, height: canvas.height, preview: image };
+  pictures[side] = { color, grayscale, width: canvas.width, height: canvas.height, preview: image, original, vertices };
   refreshPreviews();
   image.alt = 'รูปบัตรประชาชน' + names[side];
   byId(side + 'Preview').replaceChildren(image);
-  if (both && side === 'front' && !pictures.back) target = 'back';
-  setStatus('บันทึกรูป' + names[side] + 'แล้ว' + (both && !pictures.back ? ' กรุณาถ่ายด้านหลังต่อ' : ''));
-  refresh();
 }
 
 const cropDialog = byId('cropDialog');
@@ -281,7 +323,7 @@ function drawCorners() {
   byId('cropError').textContent = '';
 }
 
-function openCrop(side, source, x, y, width, height, inset) {
+function openCrop(side, source, x, y, width, height, inset, vertices) {
   const scale = Math.min(1, 2200 / Math.max(width, height));
   cropCanvas.width = Math.max(1, Math.round(width * scale));
   cropCanvas.height = Math.max(1, Math.round(height * scale));
@@ -291,7 +333,13 @@ function openCrop(side, source, x, y, width, height, inset) {
   ctx.drawImage(source, x, y, width, height, 0, 0, cropCanvas.width, cropCanvas.height);
   cropSide = side;
   initialPoints = [[inset, inset], [1 - inset, inset], [1 - inset, 1 - inset], [inset, 1 - inset]];
-  autoCrop();
+  if (vertices) {
+    points = vertices.map(point => [...point]);
+    byId('cropHint').textContent = 'ลากวงโปร่งเพื่อแก้กรอบ';
+    drawCorners();
+  } else {
+    autoCrop();
+  }
   cropDialog.showModal();
 }
 
@@ -400,8 +448,19 @@ byId('applyCrop').addEventListener('click', () => {
     (points[i][1] - points[j][1]) * cropCanvas.height);
   const width = Math.max(2, Math.round(Math.max(edge(0, 1), edge(3, 2))));
   const height = Math.max(1, Math.round(width * 53.98 / 85.6));
-  savePicture(cropSide, warpCard(cropCanvas, map, width, height));
+  const original = document.createElement('canvas');
+  original.width = cropCanvas.width;
+  original.height = cropCanvas.height;
+  original.getContext('2d').drawImage(cropCanvas, 0, 0);
+  savePicture(cropSide, warpCard(cropCanvas, map, width, height), original, points);
   cropDialog.close();
+  if (readyToReview()) {
+    showStep(3);
+  } else {
+    target = pictures.front ? 'back' : 'front';
+    refresh();
+    setStatus('ถ่าย' + names[target] + 'ต่อ');
+  }
 });
 
 byId('capture').addEventListener('click', () => {
@@ -428,7 +487,7 @@ byId('file').addEventListener('change', async event => {
     const image = new Image();
     image.src = url;
     await image.decode();
-    openCrop(side, image, 0, 0, image.naturalWidth, image.naturalHeight, 0);
+    if (step === 2) openCrop(side, image, 0, 0, image.naturalWidth, image.naturalHeight, 0);
   } catch {
     setStatus('เปิดรูปนี้ไม่ได้ ลองเลือกรูป JPG หรือ PNG');
   } finally {
